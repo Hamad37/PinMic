@@ -1,0 +1,47 @@
+[package]
+name = "pinmic"
+version = "1.2.1"
+edition = "2021"
+publish = false
+default-run = "PinMic"
+
+[features]
+ai = ["windows-sys/Win32_Media_Audio"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "PinMic"
+path = "src/main.rs"
+
+[[bin]]
+name = "PinMicAI"
+path = "ai/main.rs"
+required-features = ["ai"]
+
+[dependencies]
+chacha20poly1305 = "0.10.1"
+spake2 = "0.4.0"
+getrandom = "0.2.16"
+sha2 = "0.10.9"
+hkdf = "0.12.4"
+
+[target.'cfg(windows)'.dependencies]
+nnnoiseless = { version = "0.5.2", default-features = false }
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_Security_Cryptography",
+    "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_SystemServices","Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock","Win32_NetworkManagement_Ndis"
+] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni-sys = "0.3.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+strip = true

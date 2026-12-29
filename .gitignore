@@ -1,0 +1,51 @@
+# Rust and Android output
+/target/
+/android/build/
+**/job-*/
+*.exe
+*.dll
+*.lib
+*.pdb
+*.so
+*.apk
+*.aab
+*.idsig
+*.class
+*.zip
+
+# Signing identities, credentials and application state
+*.p12
+*.pfx
+*.pem
+*.key
+*.keystore
+*.jks
+signing-password
+local.properties
+.env
+.env.*
+*.bin
+*.tmp
+
+# Local inference dependencies and speech
+/ai/local/
+model/
+*.raw
+*.pcm
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.ogg
+*.flac
+*.webm
+*.aac
+*.opus
+
+# Editor and machine state
+.idea/
+.vscode/
+.vs/
+*.log
+Thumbs.db
+.DS_Store
